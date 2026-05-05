@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deps-doctor"
+version = "0.1.0"
+description = "Dependency health diagnostics — scan for outdated packages, vulnerabilities, license conflicts, and supply chain risks"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Deps Doctor Contributors"}
+]
+keywords = ["dependencies", "security", "supply-chain", "vulnerabilities", "licenses"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Security",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "click>=8.0",
+    "rich>=13.0",
+    "pyyaml>=6.0",
+    "requests>=2.28",
+    "packaging>=23.0",
+    "toml>=0.10",
+    "semver>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1.0",
+    "responses>=0.23",
+]
+
+[project.scripts]
+deps-doctor = "deps_doctor.cli:main"
+dd = "deps_doctor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/deps-doctor/deps-doctor"
+Repository = "https://github.com/deps-doctor/deps-doctor"
+
+[tool.setuptools.packages.find]
+include = ["deps_doctor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
